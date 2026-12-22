@@ -1,0 +1,9 @@
+/src/*.go text eol=lf
+/src/go.mod text eol=lf
+/src/*.rc text eol=lf
+/src/*.syso binary
+/Preview/*.png binary
+/docs/README_RU.txt text eol=crlf
+/docs/*.md text eol=lf
+/README.md text eol=lf
+/.github/workflows/*.yml text eol=lf
