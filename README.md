@@ -1,65 +1,72 @@
-# MuteArt v3.2
+# MuteArt 3.2
 
-**Dota 2 minimap drawing tool** · Windows 10/11 x64 · Created by [Hikillme](https://github.com/Hikillme)
+**Надписи на миникарте Dota 2** · Windows 10 и 11 (x64) · Автор — [Hikillme](https://github.com/Hikillme)
 
-[Windows download](https://github.com/Hikillme/MuteArt-Dota-2/releases) · [Инструкция на русском](docs/README.ru.md) · [Build from source](#build) · [MIT license](LICENSE)
+[**Скачать для Windows x64**](https://github.com/Hikillme/MuteArt-Dota-2/releases/download/v3.2/MuteArt.3.2.rar) · [Что нового в версии 3.2](https://github.com/Hikillme/MuteArt-Dota-2/releases/tag/v3.2) · [Лицензия MIT](./LICENSE)
 
-MuteArt draws short messages on the Dota 2 minimap. Its stroke font supports Cyrillic and Latin letters, digits and punctuation. Preview a message in the app to see how it fits before drawing it in the game.
+MuteArt рисует короткие сообщения на миникарте. Программа подбирает размер букв, переносит слова на новую строку и проверяет, помещаются ли все штрихи в границы карты. Надпись можно посмотреть ещё до запуска игры.
 
-<p align="center">
-  <img src="Preview/Menu.png" width="48%" alt="MuteArt settings with the default Cyrillic text preview">
-  <img src="Preview/Text.png" width="48%" alt="Local text preview showing a longer word at a smaller font size">
-</p>
+| Главное окно | Пробный ввод |
+| :---: | :---: |
+| [![Настройки миникарты и надпись «БАЗА»](./Menu.png)](./Menu.png) | [![Предпросмотр слова «ПРОВЕРКА»](./Text.png)](./Text.png) |
 
-## Usage
+## Как попробовать без игры
 
-1. Under **Releases**, download `MuteArt-Dota-2-v3.2-Windows-x64.zip`. Extract the ZIP and run `MuteArt_v3_2.exe`. The v1.1 executable in the repository root is an older build.
-2. Click **БАЗА**, type a word and press **Enter**. Click **Проверить** to replay it inside the preview without moving the mouse.
-3. In a Dota 2 practice session, point to the top-left corner of the minimap and press **F6**. Then point to the bottom-right corner and press **F7**. Leave the border and buttons outside the selection.
-4. Press **Enter**, type a short message and press **Enter** again. Release **Ctrl** and the left mouse button. Keep the mouse still while MuteArt draws. Press **Esc** to stop.
+1. Распакуйте скачанный архив `MuteArt.3.2.rar` и запустите `MuteArt_v3_2.exe`. Устанавливать Go не нужно.
+2. Нажмите на слово **БАЗА** в окне MuteArt, наберите «ТЕСТ» и нажмите **Enter**.
+3. Нажмите **Проверить**, чтобы повторить рисунок. В режиме предпросмотра курсор остаётся на месте.
 
-> **Dota 2 chat also receives what you type.** Use the local preview to try a message without sending it to chat.
+## Как нарисовать надпись в Dota 2
 
-## Controls
+Откройте тренировку. По умолчанию MuteArt рассчитывает границы миникарты в левом нижнем углу окна. Если карта справа или её границы определились неточно, задайте их вручную.
 
-| Key | Action |
+1. Наведите курсор на верхний левый угол игрового поля миникарты и нажмите **F6**.
+2. Переведите курсор в нижний правый угол и нажмите **F7**. Рамка и кнопки должны остаться за пределами выбранной области.
+3. Нажмите **Enter**, наберите короткое сообщение и снова нажмите **Enter**.
+4. Отпустите **Ctrl** и левую кнопку мыши. Не двигайте мышь до завершения рисунка. Для остановки нажмите **Esc**.
+
+> **Сообщение также попадёт в игровой чат.** Если хотите только посмотреть, как выглядит надпись, используйте предпросмотр в окне MuteArt.
+
+## Горячие клавиши
+
+| Клавиши | Действие |
 | --- | --- |
-| **F2** / **F3** | Decrease or increase the requested font size by 2 px (22–64 px) |
-| **F4** | Choose the font size automatically |
-| **F6** / **F7** | Mark the top-left and bottom-right corners of the minimap |
-| **F8** | Reset minimap calibration |
-| **Esc** | Cancel text entry, calibration or drawing |
-| **Alt+Tab** | Stop drawing and keep unfinished input |
-| **F9** | Exit MuteArt |
+| **Enter** | Начать ввод, повторным нажатием закончить его |
+| **F2** / **F3** | Изменить размер букв с шагом в 2 пикселя (от 22 до 64) |
+| **F4** | Включить автоматический подбор размера букв |
+| **F6** / **F7** | Отметить верхний левый и нижний правый углы миникарты |
+| **F8** | Сбросить разметку миникарты, сохранив размер букв |
+| **Esc** | Отменить ввод, калибровку или рисование |
+| **Alt+Tab** | Остановить рисование и сохранить незавершённый ввод до возврата в игру |
+| **F9** | Закрыть MuteArt |
 
-## How it works
+## Шрифт
 
-The app tracks keystrokes between two presses of **Enter** while `dota2.exe` is in the foreground. It draws by moving the pointer and simulating **Ctrl** and left mouse button presses. The app does not read the chat history or capture the game screen. Type directly, as pasting with **Ctrl+V** cancels the drawing.
+В шрифте 102 символа, включая кириллицу, латиницу, цифры и знаки препинания. Нажмите на изображение, чтобы рассмотреть буквы в полном размере.
 
-By default, MuteArt estimates the position of a bottom-left minimap from the game window. Recalibrate if you move the map to the right or change the interface scale. Settings are stored in `%LOCALAPPDATA%\DotaMapWriter\config.json`.
+[![Образец шрифта MuteArt с буквами, цифрами и примерами слов](./Font.png)](./Font.png)
+
+## Ввод и настройки
+
+MuteArt распознаёт текст между двумя нажатиями **Enter**, пока активно окно `dota2.exe`. Программа не считывает содержимое чата и изображение игры. Чтобы нарисовать штрихи, она перемещает курсор и имитирует нажатия **Ctrl** и левой кнопки мыши.
+
+- Набирайте текст с клавиатуры. Вставка через **Ctrl+V** отменяет рисование сообщения.
+- Если вы закрыли чат мышью, нажмите **Esc** перед следующим вводом.
+- Если вы перенесли миникарту на другую сторону или изменили масштаб интерфейса, повторите разметку через **F6** и **F7**.
+
+Размер букв и границы миникарты сохраняются в `%LOCALAPPDATA%\DotaMapWriter\config.json`.
 
 <details>
-<summary>View the stroke font</summary>
+<summary><strong>Сборка из исходников версии 3.2</strong></summary>
 
-![Cyrillic and Latin glyphs, digits, punctuation and sample words](Preview/Font.png)
-
-</details>
-
-## Build
-
-The current Go module is in [src](src/). Older Go files in the repository root are separate versions. From the repository root, run these commands in PowerShell on Windows x64 with Go 1.20 or newer.
+Для сборки под Windows x64 нужен Go 1.20 или новее. Откройте PowerShell в папке с `go.mod` и `MuteArt_v3_2.go`. Оставьте рядом файл `version_windows_amd64.syso`, чтобы в свойствах программы отображались версия и имя автора.
 
 ```powershell
-cd src
 go vet ./...
 go test -buildvcs=false -count=1 -v ./...
 go build -buildvcs=false -trimpath -ldflags="-H=windowsgui -s -w" -o MuteArt_v3_2.exe .
 ```
 
-The output is `src/MuteArt_v3_2.exe`. Keep [version_windows_amd64.syso](src/version_windows_amd64.syso) alongside the Go files to embed the version and author from [version.rc](src/version.rc).
+Тесты имитируют ввод и проверяют размещение букв, калибровку и остановку рисования без запуска Dota 2.
 
-The [Windows x64 workflow](.github/workflows/windows.yml) runs manually from **Actions → Windows x64 → Run workflow**. It runs the tests and packages the EXE, Russian user guide and license. These tests simulate input without starting Dota 2.
-
-## Credits
-
-Created by [Hikillme](https://github.com/Hikillme) · [MIT license](LICENSE) · [Заметки к версии 3.2](docs/release-v3.2.md)
+</details>
